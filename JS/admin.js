@@ -132,7 +132,10 @@ function mostrarPedidos() {
                     ${escaparTexto(pedido.cliente)}<br>
                     <small class="text-muted">${escaparTexto(pedido.correo)}</small>
                 </td>
-                <td>${escaparTexto(pedido.fecha)}</td>
+                <td>
+                    ${escaparTexto(pedido.fecha)}
+                    ${pedido.hora ? `<br><small class="text-muted">${escaparTexto(pedido.hora)}</small>` : ""}
+                </td>
                 <td>${escaparTexto(pedido.entrega)}</td>
                 <td>${formatoColones(pedido.total)}</td>
                 <td>

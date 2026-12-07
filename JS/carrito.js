@@ -374,6 +374,7 @@ function guardarPedidoGeneral(numeroPedido, fecha, total, entrega) {
         cliente: document.getElementById("nombre").value.trim(),
         correo: document.getElementById("correo").value.trim(),
         fecha: fecha,
+        hora: new Date().toLocaleTimeString("es-CR", { hour: "2-digit", minute: "2-digit" }),
         entrega: entrega,
         total: total,
         estado: "En preparación"

@@ -148,11 +148,6 @@
     font-weight: bold;
 }
 
-.encabezado-seccion span {
-    color: #8a8a8a;
-    font-size: 0.9rem;
-}
-
 .vacio-admin {
     padding: 2rem;
     border: 2px dashed #e6d8c3;
