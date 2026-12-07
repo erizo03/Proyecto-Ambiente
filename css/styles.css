@@ -334,12 +334,6 @@ section {
     font-size: 15px;
 }
 
-footer {
-    text-align: center;
-    padding: 1rem;
-    background-color: #2C514D;
-    color: white;
-}
 
 
 /* contacto */
@@ -532,16 +526,6 @@ footer {
 .info-ubicacion p {
     color: #5a3e2b;
     margin-bottom: 1.2rem;
-}
-.pie-pagina {
-    background-color: #28534E;
-    color: #FFF9F0;
-    text-align: center;
-    padding: 20px;
-    font-size: 14px;
-    position: absolute;
-    bottom: 0;
-    width: 100%;
 }
 
 /* Carrito */

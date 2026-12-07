@@ -70,3 +70,24 @@
         justify-content: center;
     }
 }
+
+/* Pie de página (compartido por todas las páginas) */
+/* El body en columna flex + margin-top: auto mantiene el footer al fondo en páginas cortas */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+footer {
+    background-color: #28534E;
+    color: #FFF9F0;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0;
+}
