@@ -36,7 +36,7 @@
                         <h2 class="text-center mb-4"><strong>Crear una Cuenta</strong></h2>
                         
                         <!-- Formulario de Registro -->
-                        <form action="#" method="POST">
+                        <form action="#" method="POST" novalidate>
                             <div class="row g-3 mb-3">
                                 <div class="col-md-6">
                                     <label for="nombre" class="form-label">Nombre</label>
@@ -70,6 +70,8 @@
                                 </label>
                             </div>
 
+                            <p id="resultadoRegistro" class="mb-3"></p>
+
                             <button type="submit" class="btn w-100 py-2 mb-3" style="background-color: #6f4e37; color: white;">Registrarme</button>
                         </form>
 
@@ -95,10 +97,40 @@
     document.querySelector('form').addEventListener('submit', function(e) {
         e.preventDefault(); // Evita que la página se recargue por defecto
 
-        const nombre = document.getElementById('nombre').value;
-        const apellidos = document.getElementById('apellidos').value;
-        const email = document.getElementById('email').value;
+        const nombre = document.getElementById('nombre').value.trim();
+        const apellidos = document.getElementById('apellidos').value.trim();
+        const email = document.getElementById('email').value.trim();
         const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const terminos = document.getElementById('terminos').checked;
+        const resultado = document.getElementById('resultadoRegistro');
+
+        // Validar los campos
+        let error = "";
+
+        if (nombre === "" || apellidos === "" || email === "" || password === "" || confirmPassword === "") {
+            error = "Todos los campos son obligatorios.";
+
+        } else if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+            error = "Ingrese un correo electrónico válido.";
+
+        } else if (password.length < 8) {
+            error = "La contraseña debe tener al menos 8 caracteres.";
+
+        } else if (password !== confirmPassword) {
+            error = "Las contraseñas no coinciden.";
+
+        } else if (!terminos) {
+            error = "Debe aceptar los términos y condiciones.";
+        }
+
+        if (error !== "") {
+            resultado.textContent = error;
+            resultado.className = "mensaje-error mb-3";
+            return;
+        }
+
+        resultado.textContent = "";
 
         // Crear un objeto con los datos del usuario y unos pedidos de ejemplo
         const usuario = {
