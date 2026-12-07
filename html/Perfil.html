@@ -97,7 +97,7 @@
             // Cargar los pedidos en la tabla
             const tbody = document.getElementById('tabla-pedidos');
             sesionActiva.pedidos.forEach(pedido => {
-                const actualizado = pedidosGenerales.find(p => p.id === pedido.id);
+                const actualizado = pedidosGenerales.find(p => p.id === pedido.id && p.correo === sesionActiva.email);
                 const estado = actualizado ? actualizado.estado : pedido.estado;
                 const color = coloresEstado[estado] || 'bg-secondary';
 

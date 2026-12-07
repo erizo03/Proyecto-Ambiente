@@ -134,16 +134,13 @@
 
         resultado.textContent = "";
 
-        // Crear un objeto con los datos del usuario y unos pedidos de ejemplo
+        // Crear un objeto con los datos del usuario
         const usuario = {
             nombre: nombre,
             apellidos: apellidos,
             email: email,
             password: password,
-            pedidos: [
-                { id: "ORD-001", fecha: "2026-05-10", total: "12.500 ₡", estado: "Entregado" },
-                { id: "ORD-002", fecha: "2026-06-01", total: "8.200 ₡", estado: "En camino" }
-            ]
+            pedidos: []
         };
 
         // Guardar en el localStorage del navegador
