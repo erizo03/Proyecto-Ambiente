@@ -80,8 +80,22 @@
     document.querySelector('form').addEventListener('submit', function(e) {
         e.preventDefault();
 
-        const emailIngresado = document.getElementById('email').value;
+        const emailIngresado = document.getElementById('email').value.trim();
         const passwordIngresado = document.getElementById('password').value;
+
+        const ADMIN_EMAIL = 'admin@cafesanmartin.com';
+        const ADMIN_PASSWORD = 'admin1234';
+
+        if (emailIngresado === ADMIN_EMAIL) {
+            if (passwordIngresado === ADMIN_PASSWORD) {
+                localStorage.setItem('sesionAdmin', JSON.stringify({ email: ADMIN_EMAIL }));
+                alert('¡Bienvenido, administrador!');
+                window.location.href = 'Admin.html';
+            } else {
+                alert('Correo o contraseña incorrectos.');
+            }
+            return;
+        }
 
         // Obtener el usuario guardado en el navegador
         const usuarioGuardado = JSON.parse(localStorage.getItem('usuarioRegistrado'));

@@ -85,15 +85,28 @@
             document.getElementById('email-usuario').textContent = sesionActiva.email;
 
 
+            const pedidosGenerales = JSON.parse(localStorage.getItem('pedidos')) || [];
+
+            const coloresEstado = {
+                'En preparación': 'bg-warning text-dark',
+                'Enviado': 'bg-info text-dark',
+                'En camino': 'bg-info text-dark',
+                'Entregado': 'bg-success'
+            };
+
             // Cargar los pedidos en la tabla
             const tbody = document.getElementById('tabla-pedidos');
             sesionActiva.pedidos.forEach(pedido => {
+                const actualizado = pedidosGenerales.find(p => p.id === pedido.id);
+                const estado = actualizado ? actualizado.estado : pedido.estado;
+                const color = coloresEstado[estado] || 'bg-secondary';
+
                 const fila = `
                     <tr>
                         <td><strong>${pedido.id}</strong></td>
                         <td>${pedido.fecha}</td>
                         <td>${pedido.total}</td>
-                        <td><span class="badge bg-success">${pedido.estado}</span></td>
+                        <td><span class="badge ${color}">${estado}</span></td>
                     </tr>
                 `;
                 tbody.innerHTML += fila;

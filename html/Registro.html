@@ -105,7 +105,6 @@
         const terminos = document.getElementById('terminos').checked;
         const resultado = document.getElementById('resultadoRegistro');
 
-        // Validar los campos
         let error = "";
 
         if (nombre === "" || apellidos === "" || email === "" || password === "" || confirmPassword === "") {
@@ -113,6 +112,9 @@
 
         } else if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
             error = "Ingrese un correo electrónico válido.";
+
+        } else if (email === "admin@cafesanmartin.com") {
+            error = "Ese correo no está disponible.";
 
         } else if (password.length < 8) {
             error = "La contraseña debe tener al menos 8 caracteres.";

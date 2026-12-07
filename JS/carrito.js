@@ -282,6 +282,7 @@ function confirmarPedido() {
     const pago = opcionMarcada("pago");
 
     let textoEntrega = "Retiro en Tarrazú";
+    let entregaCorta = "Retiro en Tarrazú";
 
     if (opcionMarcada("entrega") == "domicilio") {
 
@@ -289,6 +290,7 @@ function confirmarPedido() {
         const direccion = document.getElementById("direccion").value.trim();
         const nombreProvincia = provincia.options[provincia.selectedIndex].text;
         textoEntrega = "Envío a domicilio: " + direccion + ", " + canton + ", " + nombreProvincia;
+        entregaCorta = "Domicilio - " + canton + ", " + nombreProvincia;
     }
 
     let textoEnvio = "Gratis";
@@ -320,6 +322,8 @@ function confirmarPedido() {
     `;
 
     guardarEnPerfil(numeroPedido, fecha, total);
+
+    guardarPedidoGeneral(numeroPedido, fecha, total, entregaCorta);
 
     carrito = [];
 
@@ -358,6 +362,24 @@ function guardarEnPerfil(numeroPedido, fecha, total) {
         usuario.pedidos = sesion.pedidos;
         localStorage.setItem("usuarioRegistrado", JSON.stringify(usuario));
     }
+}
+
+
+function guardarPedidoGeneral(numeroPedido, fecha, total, entrega) {
+
+    let pedidos = JSON.parse(localStorage.getItem("pedidos")) || [];
+
+    pedidos.push({
+        id: numeroPedido,
+        cliente: document.getElementById("nombre").value.trim(),
+        correo: document.getElementById("correo").value.trim(),
+        fecha: fecha,
+        entrega: entrega,
+        total: total,
+        estado: "En preparación"
+    });
+
+    localStorage.setItem("pedidos", JSON.stringify(pedidos));
 }
 
 
