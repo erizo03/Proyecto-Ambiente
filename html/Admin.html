@@ -9,7 +9,6 @@
     <link rel="stylesheet" href="../css/encabezado.css">
 </head>
 <body>
-    <!-- ENCABEZADO -->
     <header class="encabezado">
         <div class="marca">
             <img src="../img/logo-cafe-san-martin.png" alt="Logo de Café San Martín">
@@ -81,9 +80,31 @@
                 </div>
             </div>
         </div>
+
+        <div class="card shadow-sm border-0 mt-4">
+            <div class="card-body p-4">
+                <h4 class="mb-4"><strong>Mensajes de contacto</strong></h4>
+
+                <p id="sinMensajes" class="text-muted oculto">Todavía no hay mensajes.</p>
+
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Nombre</th>
+                                <th>Mensaje</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaMensajes">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </main>
 
-    <!-- PIE DE PÁGINA -->
     <footer class="pie-pagina">
         <p>© 2026 Café San Martín | Todos los derechos reservados</p>
     </footer>

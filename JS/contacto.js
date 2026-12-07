@@ -33,8 +33,19 @@ formulario.addEventListener("submit", function(evento) {
 
     } else {
 
+        let mensajes = JSON.parse(localStorage.getItem("mensajes")) || [];
+
+        mensajes.push({
+            nombre: nombre,
+            correo: correo,
+            mensaje: mensaje,
+            fecha: new Date().toLocaleDateString("es-CR")
+        });
+
+        localStorage.setItem("mensajes", JSON.stringify(mensajes));
+
         resultado.textContent =
-            "Consulta validada correctamente. El envío estará disponible próximamente.";
+            "Consulta enviada correctamente. Le responderemos pronto.";
 
         resultado.className = "mensaje-exito";
 

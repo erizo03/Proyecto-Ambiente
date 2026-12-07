@@ -156,6 +156,50 @@ function cambiarEstado(indice, nuevoEstado) {
     mostrarResumen();
 }
 
+let mensajes = JSON.parse(localStorage.getItem("mensajes")) || [];
+
+const tablaMensajes = document.getElementById("tablaMensajes");
+const sinMensajes = document.getElementById("sinMensajes");
+
+function mostrarMensajes() {
+
+    if (mensajes.length == 0) {
+        sinMensajes.classList.remove("oculto");
+    } else {
+        sinMensajes.classList.add("oculto");
+    }
+
+    tablaMensajes.innerHTML = "";
+
+    for (let indice = mensajes.length - 1; indice >= 0; indice--) {
+
+        const mensaje = mensajes[indice];
+
+        tablaMensajes.innerHTML += `
+            <tr>
+                <td>${escaparTexto(mensaje.fecha)}</td>
+                <td>
+                    ${escaparTexto(mensaje.nombre)}<br>
+                    <small class="text-muted">${escaparTexto(mensaje.correo)}</small>
+                </td>
+                <td>${escaparTexto(mensaje.mensaje)}</td>
+                <td>
+                    <button type="button" class="btn btn-outline-danger btn-sm"
+                            onclick="eliminarMensaje(${indice})">Eliminar</button>
+                </td>
+            </tr>
+        `;
+    }
+}
+
+function eliminarMensaje(indice) {
+
+    mensajes.splice(indice, 1);
+
+    localStorage.setItem("mensajes", JSON.stringify(mensajes));
+    mostrarMensajes();
+}
+
 document.getElementById("btn-cerrar-sesion").addEventListener("click", function() {
     localStorage.removeItem("sesionAdmin");
     alert("Has cerrado sesión correctamente.");
@@ -165,4 +209,5 @@ document.getElementById("btn-cerrar-sesion").addEventListener("click", function(
 if (sesionAdmin) {
     importarPedidosAnteriores();
     mostrarPedidos();
+    mostrarMensajes();
 }
